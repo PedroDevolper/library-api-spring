@@ -15,7 +15,8 @@ public class Autor {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    private String nome;
+    @Column(unique = true)
+    private String nome ;
     private String nacionalidade;
 
 

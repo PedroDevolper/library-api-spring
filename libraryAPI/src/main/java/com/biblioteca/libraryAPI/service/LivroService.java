@@ -7,6 +7,7 @@ import com.biblioteca.libraryAPI.entity.Autor;
 import com.biblioteca.libraryAPI.entity.Livro;
 import com.biblioteca.libraryAPI.repository.AutorRepository;
 import com.biblioteca.libraryAPI.repository.LivroRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -46,6 +47,12 @@ public class LivroService {
     }
 
     public void deletarLivro (Integer id){
-        livroRepository.deleteById(id);
+
+        // 1. Vai à base de dados de verdade e procura o livro.
+        // 2. Se não encontrar (orElseThrow), NÓS lançamos propositadamente a exceção exata
+        // que o nosso paramédico está treinado para apanhar!
+
+        var livro = livroRepository.findById(id).orElseThrow(() -> new EntityNotFoundException());
+        livroRepository.delete(livro);
     }
 }
